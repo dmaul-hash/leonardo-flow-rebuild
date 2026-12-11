@@ -1193,7 +1193,7 @@ function centreCard(){
   clearTimeout(lockCarou.t); setTimeout(function(){ lockCarou=false; },220);
 }
 carou.addEventListener('scroll',function(){
-  if(lockCarou) return;
+  if(lockCarou || cur!=='paywall') return;
   clearTimeout(cTimer);
   cTimer=setTimeout(function(){
     var k=PLANS[cardIndex()].k; if(k!==S.plan){ S.plan=k; syncScreen(); }

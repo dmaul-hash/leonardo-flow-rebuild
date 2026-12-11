@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Growth Audit — Leonardo.Ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: only dark;
+  /* ---- Leonardo.Ai, extracted from their live screens ---- */
+  --lo-bg:#000000; --lo-bg2:#0C0C0C; --lo-card:#171717; --lo-chip:#222222; --lo-chip2:#282828;
+  --lo-line:#2A2A2A; --lo-field:#181818;
+  --lo-purple:#634AE6; --lo-purple-dk:#4B33C4; --lo-purple-lt:#A39AD5; --lo-hl:#171425;
+  --lo-gold:#ECD35E; --lo-lime:#8DFF5F; --lo-rose:#E8445C;
+  --lo-ink:#FFFFFF; --lo-ink2:#D6D6D6; --lo-ink3:#8A8A92; --lo-green:#4ADE80;
+  --r-ctl:999px; --r-card:20px; --r-media:18px;
+  /* ---- the report shell, in Leonardo's own palette (dark app -> dark shell) ---- */
+  --bg:#09090A; --bg2:#141416; --surf:#141416;
+  --hair:rgba(255,255,255,.10); --hair2:rgba(255,255,255,.18);
+  --ink:#FFFFFF; --ink2:#B9B9C2; --ink3:#7E7E88;
+  --accent:#634AE6; --accent-lift:#AFA2FF;
+  --panel:#FFFFFF; --panel-ink:#111114; --panel-muted:#5F6069; --panel-line:#E8E8ED;
+  --accent-ink:#4B33C4;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+@media(max-width:700px){.wrap{padding:0 20px}}
+
+/* ============ top bar ============ */
+.nav{position:sticky;top:0;z-index:70;background:rgba(9,9,10,.86);backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--hair)}
+.nav-in{max-width:1080px;margin:0 auto;padding:0 32px;height:58px;display:flex;align-items:center;gap:18px}
+@media(max-width:700px){.nav-in{padding:0 20px;gap:12px}}
+.nav-brand{display:flex;align-items:center;gap:11px;font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.nav-brand .mk{height:13px;flex:none;display:block}
+.nav-brand span{color:var(--ink2);font-weight:500}
+.nav-brand b{color:var(--ink);font-weight:600;white-space:nowrap}
+.nav-links{margin-left:auto;display:flex;gap:2px;align-items:center}
+.nav-links button{padding:7px 14px;border-radius:9px;font-size:13px;font-weight:600;color:var(--ink3);transition:.16s}
+.nav-links button:hover{color:var(--ink)}
+.nav-links button.on{color:var(--ink);background:rgba(255,255,255,.08)}
+@media(max-width:660px){.nav-brand span{display:none}}
+@media(max-width:520px){.nav-brand b{display:none}.nav-in{gap:10px}}
+
+.view{display:none}
+.view.on{display:block}
+
+/* ============ hero ============ */
+.hero{padding:104px 0 0;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-360px;left:50%;transform:translateX(-50%);
+  width:1180px;height:700px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(99,74,230,.42),transparent 72%)}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(38% 46% at 6% 24%,rgba(99,74,230,.26),transparent 70%),
+   radial-gradient(36% 42% at 94% 16%,rgba(141,255,95,.08),transparent 70%)}
+.hero>*{position:relative;z-index:1}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-lift);margin-bottom:26px}
+.hero h1{font-size:76px;line-height:.98;font-weight:700;letter-spacing:-.045em;margin:0 0 24px}
+@media(max-width:820px){.hero h1{font-size:46px}.hero{padding-top:70px}}
+.hero .lede{font-size:20px;line-height:1.5;font-weight:400;color:var(--ink2);max-width:600px;margin:0 auto;letter-spacing:-.012em}
+@media(max-width:820px){.hero .lede{font-size:17px}}
+.hero .meta{margin-top:30px;font-size:12.5px;color:var(--ink3);letter-spacing:.02em}
+.hero .meta b{color:var(--ink2);font-weight:600}
+
+.stats{display:flex;justify-content:center;gap:0;margin:70px auto 0;max-width:760px;
+  border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.stat{flex:1;padding:26px 14px;text-align:center;border-left:1px solid var(--hair)}
+.stat:first-child{border-left:none}
+.stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.stat span{display:block;font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.35}
+@media(max-width:700px){.stat b{font-size:19px}.stat{padding:18px 8px}}
+
+.fb{max-width:760px;margin:0 auto;padding:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:left}
+@media(max-width:700px){.fb{grid-template-columns:1fr;gap:20px;padding-top:24px}}
+.fb-k{grid-column:1/-1;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink3);text-align:center;margin-bottom:-6px}
+.fb-i{display:flex;gap:12px;align-items:flex-start}
+.fb-i .tick{width:18px;height:18px;flex:none;margin-top:3px;border-radius:50%;background:rgba(99,74,230,.3);
+  display:grid;place-items:center}
+.fb-i .tick svg{width:10px;height:10px;stroke:var(--accent-lift);stroke-width:3;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.fb-i p{font-size:14px;line-height:1.55;color:var(--ink2);margin:0}
+.fb-i p b{color:var(--ink);font-weight:700}
+
+.sec{padding:96px 0}
+.sec-k{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px}
+.sec h2{font-size:38px;line-height:1.14;font-weight:700;letter-spacing:-.035em;margin:0 0 20px;max-width:680px}
+@media(max-width:820px){.sec h2{font-size:28px}.sec{padding:64px 0}}
+.sec p.body{font-size:17px;line-height:1.66;color:var(--ink2);max-width:640px;margin:0 0 18px;letter-spacing:-.008em}
+.sec p.body b{color:var(--ink);font-weight:600}
+.rule{height:1px;background:var(--hair);margin:0}
+
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;max-width:820px}
+@media(max-width:760px){.notes{grid-template-columns:1fr}}
+.note{background:var(--surf);border:1px solid var(--hair);border-radius:16px;padding:24px 26px}
+.note h4{font-size:15px;font-weight:700;letter-spacing:-.015em;margin:0 0 8px}
+.note p{font-size:14px;line-height:1.6;color:var(--ink2);margin:0}
+
+.ideas{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid var(--hair)}
+.idea{display:grid;grid-template-columns:52px 1fr 180px;gap:26px;align-items:start;
+  padding:30px 4px;border-bottom:1px solid var(--hair);text-align:left;width:100%;transition:.18s}
+.idea:hover{background:rgba(255,255,255,.035)}
+@media(max-width:780px){.idea{grid-template-columns:38px 1fr;gap:16px}}
+.idea .no{font-size:13px;font-weight:700;color:var(--ink3);padding-top:4px;letter-spacing:.02em}
+.idea h3{font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.024em;margin:0 0 7px}
+@media(max-width:820px){.idea h3{font-size:18px}}
+.idea p{font-size:14.5px;line-height:1.6;color:var(--ink2);margin:0;max-width:540px}
+.idea .out{text-align:right;padding-top:3px}
+@media(max-width:780px){.idea .out{grid-column:2;text-align:left;padding-top:12px}}
+.idea .out b{display:block;font-size:19px;font-weight:700;letter-spacing:-.025em;color:var(--accent-lift);white-space:nowrap}
+.idea .out span{display:block;font-size:10.5px;color:var(--ink3);margin-top:3px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.idea .seeit{display:inline-flex;align-items:center;gap:5px;margin-top:11px;font-size:12.5px;
+  font-weight:600;color:var(--accent-lift)}
+.idea .seeit svg{width:12px;height:12px}
+
+.band{background:var(--surf);border:1px solid var(--hair);border-radius:28px;padding:40px 44px;margin-top:44px;
+  display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+@media(max-width:700px){.band{padding:28px 24px;gap:22px}}
+.band .lab{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.band .txt{flex:1;min-width:240px}
+.band .txt p{font-size:15.5px;line-height:1.6;color:var(--ink2);margin:0}
+.band .nums{display:flex;gap:34px}
+.band .nums div b{display:block;font-size:30px;font-weight:700;letter-spacing:-.035em;color:var(--accent-lift)}
+.band .nums div span{display:block;font-size:11px;color:var(--ink3);margin-top:2px;letter-spacing:.04em;
+  text-transform:uppercase;font-weight:600}
+
+.cta-row{display:flex;justify-content:center;margin-top:52px;align-items:center;gap:22px;flex-wrap:wrap}
+.bigbtn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;
+  font-size:15px;font-weight:700;letter-spacing:-.01em;padding:15px 26px;border-radius:30px;transition:.16s}
+.bigbtn:hover{filter:brightness(1.12)}
+.bigbtn svg{width:15px;height:15px}
+
+.foot{border-top:1px solid var(--hair);padding:36px 0 70px;font-size:12.5px;line-height:1.6;color:var(--ink3)}
+
+/* ============ prototype stage ============ */
+.stage{display:grid;grid-template-columns:minmax(440px,1fr) minmax(400px,470px);gap:0;
+  align-items:start;min-height:calc(100vh - 58px)}
+@media(max-width:1080px){.stage{grid-template-columns:1fr}}
+.phonecol{padding:34px 24px 46px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.panelcol{border-left:1px solid var(--hair);background:var(--panel);color:var(--panel-ink);
+  min-height:calc(100vh - 58px);position:sticky;top:58px;max-height:calc(100vh - 58px);overflow-y:auto}
+@media(max-width:1080px){.panelcol{position:static;max-height:none;border-left:none;border-top:1px solid var(--hair)}}
+
+.phone{position:relative;width:390px;height:844px;flex:none;background:#000;border:11px solid #000;
+  border-radius:46px;box-shadow:0 0 0 1.5px #2B2B30,0 34px 70px -22px rgba(0,0,0,.8)}
+.phone-in{position:absolute;inset:0;border-radius:36px;overflow:hidden;background:var(--lo-bg)}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:30px;background:#000;
+  border-radius:16px;z-index:60;pointer-events:none}
+.sbar{position:absolute;top:0;left:0;right:0;height:50px;z-index:55;pointer-events:none;display:flex;
+  align-items:center;justify-content:space-between;padding:14px 28px 0 34px;font:700 15px/1 'Plus Jakarta Sans',sans-serif;color:#111;transition:color .3s}
+.sbar.light{color:#fff}
+.sbar .glyphs{display:flex;gap:5px;align-items:center}
+.homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:134px;height:5px;
+  border-radius:3px;background:#111;z-index:56;pointer-events:none;transition:background .3s}
+.homebar.light{background:rgba(255,255,255,.9)}
+.screenwrap{position:absolute;inset:0;overflow:hidden;background:var(--lo-bg)}
+
+/* ============ phone screens — Leonardo's system, all prefixed scr-/lo- ============ */
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--lo-bg);color:var(--lo-ink);
+  font-family:'Plus Jakarta Sans',-apple-system,sans-serif;
+  transform:translateX(100%);transition:transform .36s cubic-bezier(.32,.72,0,1);z-index:10;will-change:transform}
+.scr.is-active{transform:translateX(0);z-index:20}
+.scr.is-past{transform:translateX(-24%)}
+.scr.sheet{transform:translateY(100%)}
+.scr.sheet.is-active{transform:translateY(0);z-index:30}
+.scr.nofx{transition:none}
+.scr-top{flex:none;padding:56px 20px 0;position:relative;z-index:2}
+.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 20px;scrollbar-width:none;position:relative;z-index:2}
+.scr-body::-webkit-scrollbar{display:none}
+.scr-body.dock{display:flex;flex-direction:column}
+.scr-foot{flex:none;padding:12px 20px 28px;position:relative;z-index:2}
+
+/* their chrome */
+.lo-nav{display:flex;align-items:center;gap:10px;height:46px}
+.lo-back{width:46px;height:46px;flex:none;border-radius:50%;background:var(--lo-chip2);display:grid;place-items:center;color:var(--lo-ink)}
+.lo-back svg{width:19px;height:19px}
+.lo-navt{flex:1;text-align:center;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.lo-pill{height:46px;padding:0 18px;border-radius:var(--r-ctl);background:var(--lo-chip2);
+  font:600 16px/1 'Plus Jakarta Sans',sans-serif;color:var(--lo-ink);display:grid;place-items:center}
+.lo-prog{flex:1;height:5px;border-radius:3px;background:var(--lo-chip2);overflow:hidden}
+.lo-prog i{display:block;height:100%;background:var(--lo-purple);border-radius:3px;transition:width .4s cubic-bezier(.32,.72,0,1)}
+.lo-h{font-size:27px;line-height:1.18;font-weight:600;letter-spacing:-.025em;margin:22px 0 0;color:var(--lo-ink)}
+.lo-h.c{text-align:center}
+.lo-sub{font-size:15px;line-height:1.45;color:var(--lo-ink3);margin:9px 0 0;font-weight:500}
+.lo-sub.c{text-align:center}
+
+.lo-btn{display:block;width:100%;height:56px;border-radius:var(--r-ctl);background:var(--lo-purple);color:#fff;
+  font:600 18px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.005em;transition:filter .15s}
+.lo-btn:hover{filter:brightness(1.1)}
+.lo-btn[disabled]{background:#2A2440;color:#6E6894;cursor:default}
+.lo-btn.sec{background:var(--lo-chip2);color:var(--lo-ink)}
+.lo-ghost{display:block;width:100%;height:42px;margin-top:4px;font:600 15px/1 'Plus Jakarta Sans',sans-serif;color:var(--lo-ink3)}
+.lo-helper{font-size:13px;line-height:1.45;color:var(--lo-ink3);text-align:center;margin:0 0 10px;font-weight:500}
+.lo-helper b{color:var(--lo-ink2);font-weight:700}
+.lo-link{color:var(--lo-purple-lt);font-weight:600}
+
+/* welcome */
+.lo-wmark{display:block;width:196px;margin:0 auto}
+.lo-canva{display:block;text-align:center;font-size:15px;color:var(--lo-ink);margin-top:2px;font-weight:500;font-style:italic}
+.lo-tag{font-size:21px;line-height:1.35;font-weight:500;color:var(--lo-ink2);text-align:center;margin:18px 10px 0;letter-spacing:-.015em}
+.lo-grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.lo-g4{position:relative;border-radius:var(--r-media);overflow:hidden;aspect-ratio:1/1;background:var(--lo-card)}
+.lo-g4 img{width:100%;height:100%;object-fit:cover;display:block}
+.lo-g4 span{position:absolute;left:8px;bottom:8px;z-index:2;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);
+  border-radius:8px;padding:4px 8px;font:600 11px/1 'Plus Jakarta Sans',sans-serif;color:#fff}
+.lo-proofrow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.lo-pr{display:inline-flex;align-items:center;gap:6px;background:var(--lo-card);border-radius:var(--r-ctl);
+  padding:7px 12px;font:600 12px/1 'Plus Jakarta Sans',sans-serif;color:var(--lo-ink2);white-space:nowrap}
+.lo-pr b{color:var(--lo-ink);font-weight:700}
+.lo-pr svg{width:13px;height:13px;fill:var(--lo-gold)}
+
+/* option tiles */
+.lo-tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:22px}
+.lo-tile{position:relative;border-radius:var(--r-media);overflow:hidden;aspect-ratio:1/1.02;background:var(--lo-card);
+  border:2.5px solid transparent;transition:.16s;display:block;width:100%;padding:0}
+.lo-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lo-tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.82))}
+.lo-tile span.l{position:absolute;left:11px;right:11px;bottom:10px;z-index:2;font:600 14px/1.2 'Plus Jakarta Sans',sans-serif;color:#fff;text-align:left}
+.lo-tile.on{border-color:var(--lo-purple)}
+.lo-tk{position:absolute;top:9px;right:9px;z-index:3;width:24px;height:24px;border-radius:50%;background:var(--lo-purple);
+  display:grid;place-items:center;opacity:0;transform:scale(.6);transition:.16s}
+.lo-tk svg{width:12px;height:12px;stroke:#fff;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lo-tile.on .lo-tk{opacity:1;transform:scale(1)}
+
+/* style chips */
+.lo-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.lo-sc{height:46px;padding:0 18px;border-radius:var(--r-ctl);background:var(--lo-chip);border:2px solid transparent;
+  font:600 15px/1 'Plus Jakarta Sans',sans-serif;color:var(--lo-ink2);transition:.16s;display:flex;align-items:center;gap:8px}
+.lo-sc.on{background:var(--lo-hl);border-color:var(--lo-purple);color:var(--lo-ink)}
+.lo-preview{margin-top:22px;border-radius:var(--r-card);overflow:hidden;background:var(--lo-card);position:relative;aspect-ratio:1/.86}
+.lo-preview img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:opacity .25s}
+.lo-prompt{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;background:rgba(10,10,10,.78);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.lo-prompt p{flex:1;font-size:13px;line-height:1.35;color:var(--lo-ink2);margin:0;font-weight:500}
+.lo-send{width:32px;height:32px;flex:none;border-radius:9px;background:var(--lo-purple);display:grid;place-items:center}
+.lo-send svg{width:15px;height:15px;fill:#fff}
+
+/* answer rows */
+.lo-rows{display:flex;flex-direction:column;gap:11px;margin-top:22px}
+.lo-row{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--lo-card);
+  border:2px solid transparent;border-radius:var(--r-card);padding:16px 15px;
+  font:500 15.5px/1.3 'Plus Jakarta Sans',sans-serif;color:var(--lo-ink2);transition:.16s}
+.lo-row b{font-weight:700;color:var(--lo-ink);display:block}
+.lo-row small{display:block;font-size:12.5px;color:var(--lo-ink3);margin-top:2px;font-weight:500}
+.lo-row.on{border-color:var(--lo-purple);background:var(--lo-hl)}
+.lo-rd{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid #44444C;display:grid;place-items:center;transition:.16s}
+.lo-rd i{width:10px;height:10px;border-radius:50%;background:#fff;opacity:0}
+.lo-row.on .lo-rd{background:var(--lo-purple);border-color:var(--lo-purple)}
+.lo-row.on .lo-rd i{opacity:1}
+
+/* loader */
+.lo-loadwrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding-bottom:20px}
+.lo-shim{width:224px;height:224px;border-radius:var(--r-card);overflow:hidden;position:relative;background:var(--lo-card)}
+.lo-shim img{width:100%;height:100%;object-fit:cover;display:block;opacity:.22;animation:reveal 3.4s ease-in-out infinite}
+@keyframes reveal{0%{opacity:.14;filter:blur(14px)}60%{opacity:.95;filter:blur(0)}100%{opacity:.14;filter:blur(14px)}}
+.lo-shim::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(99,74,230,.35) 50%,transparent 70%);
+  transform:translateX(-100%);animation:sweep 1.9s linear infinite}
+@keyframes sweep{to{transform:translateX(100%)}}
+.lo-load-h{font-size:21px;font-weight:600;letter-spacing:-.02em;color:var(--lo-ink);text-align:center;margin:26px 0 20px}
+.lo-lsteps{width:100%;max-width:290px;display:flex;flex-direction:column;gap:13px}
+.lo-ls{display:flex;align-items:center;gap:11px;font-size:14.5px;font-weight:500;color:#5C5C66;transition:.35s;line-height:1.3}
+.lo-ls.on{color:var(--lo-ink)}
+.lo-ls b{font-weight:700}
+.lo-ls .d{width:21px;height:21px;flex:none;border-radius:50%;border:2px solid #3A3A42;display:grid;place-items:center;transition:.35s}
+.lo-ls.on .d{background:var(--lo-purple);border-color:var(--lo-purple)}
+.lo-ls .d svg{width:11px;height:11px;stroke:#fff;stroke-width:3.4;fill:none;opacity:0;stroke-linecap:round;stroke-linejoin:round}
+.lo-ls.on .d svg{opacity:1}
+
+/* payoff */
+.lo-card{background:var(--lo-card);border-radius:var(--r-card);padding:12px;margin-top:12px}
+.lo-hero{position:relative;border-radius:var(--r-media);overflow:hidden;aspect-ratio:1/.63;background:#0F0F0F}
+.lo-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
+.lo-hero .bpill{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;z-index:2;display:inline-flex;align-items:center;gap:7px;
+  background:rgba(14,14,14,.82);backdrop-filter:blur(8px);border-radius:10px;padding:6px 11px;
+  font:600 13px/1 'Plus Jakarta Sans',sans-serif;color:#fff;white-space:nowrap}
+.lo-hero .bpill em{font-style:normal;background:#3A3A3F;border-radius:5px;padding:2px 5px;font-size:11px;font-weight:700}
+.lo-tok{background:var(--lo-card);border-radius:var(--r-card);padding:13px 14px;margin-top:10px}
+.lo-tok .k{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--lo-ink3);margin-bottom:9px}
+.lo-tok p{font-size:13px;line-height:1.45;color:var(--lo-ink2);margin:0}
+.lo-tok p b{color:var(--lo-ink);font-weight:700}
+.lo-bars{display:flex;gap:9px;margin-top:10px}
+.lo-bar{flex:1;background:#101010;border-radius:11px;padding:8px 10px}
+.lo-bar small{display:block;font-size:10.5px;font-weight:700;color:var(--lo-ink3);text-transform:uppercase;letter-spacing:.06em}
+.lo-bar b{display:block;font-size:17px;font-weight:700;color:var(--lo-ink);margin-top:3px;letter-spacing:-.02em}
+.lo-bar.hl{background:var(--lo-hl);box-shadow:inset 0 0 0 1.5px var(--lo-purple)}
+.lo-bar.hl b{color:var(--lo-gold)}
+
+/* sign-up — their real screen */
+.lo-social{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:18px}
+.lo-so{height:52px;border-radius:var(--r-ctl);background:var(--lo-chip);display:flex;align-items:center;justify-content:center;gap:6px;
+  font:600 13px/1 'Plus Jakarta Sans',sans-serif;color:var(--lo-ink)}
+.lo-so svg,.lo-so img{width:18px;height:18px;display:block}
+.lo-or{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--lo-ink3);font-size:13px;font-weight:600}
+.lo-or::before,.lo-or::after{content:'';flex:1;height:1px;background:var(--lo-line)}
+.lo-field{display:flex;align-items:center;gap:11px;height:58px;border-radius:14px;background:var(--lo-field);padding:0 16px;margin-bottom:11px}
+.lo-field svg{width:18px;height:18px;stroke:var(--lo-ink3);fill:none;stroke-width:1.8;flex:none}
+.lo-field span{font-size:15.5px;color:var(--lo-ink3);font-weight:500}
+.lo-field.filled span{color:var(--lo-ink)}
+.lo-ckrow{display:flex;gap:12px;align-items:flex-start;margin-top:14px}
+.lo-ckb{width:26px;height:26px;flex:none;border-radius:7px;border:2px solid var(--lo-purple);display:grid;place-items:center;background:transparent;transition:.16s}
+.lo-ckb svg{width:13px;height:13px;stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.lo-ckb.on{background:var(--lo-purple)}
+.lo-ckb.on svg{opacity:1}
+.lo-ckrow p{font-size:13.5px;line-height:1.4;color:var(--lo-ink2);margin:0;font-weight:500}
+
+/* ============ paywall — their carousel ============ */
+.scr--pay{background:var(--lo-bg2)}
+.scr--pay .scr-top{padding:52px 16px 0}
+.scr--pay .scr-body{padding:0}
+.scr--pay .scr-foot{padding:8px 18px 22px;background:var(--lo-bg2);border-top:1px solid rgba(255,255,255,.06)}
+.lo-cur{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--lo-card);
+  border-radius:14px;padding:10px 13px;margin:10px 0 0}
+.lo-cur .c1{font-size:14.5px;color:var(--lo-ink2);font-weight:500}
+.lo-cur .c1 b{color:var(--lo-ink);font-weight:700}
+.lo-cur .c2{display:inline-flex;align-items:center;gap:7px;background:var(--lo-chip2);border-radius:var(--r-ctl);
+  padding:8px 13px;font:600 13.5px/1 'Plus Jakarta Sans',sans-serif;color:var(--lo-ink)}
+.lo-cur .c2 svg{width:13px;height:13px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lo-payh{font-size:22px;line-height:1.18;font-weight:500;letter-spacing:-.02em;text-align:center;margin:6px 10px 0;color:var(--lo-ink)}
+.lo-plat{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:6px;color:#8E8E96}
+.lo-plat svg{width:19px;height:19px;fill:currentColor}
+.lo-plat i{width:1px;height:16px;background:#3A3A42}
+.lo-plats{text-align:center;font-size:13.5px;color:var(--lo-ink2);margin-top:3px;font-weight:500}
+.lo-seg{display:flex;margin:8px auto 0;background:var(--lo-chip2);border-radius:var(--r-ctl);padding:0;width:max-content}
+.lo-seg button{height:38px;padding:0 17px;border-radius:var(--r-ctl);font:600 15px/1 'Plus Jakarta Sans',sans-serif;color:var(--lo-ink2);
+  border:2px solid transparent;transition:.16s}
+.lo-seg button.on{background:var(--lo-hl);border-color:var(--lo-purple);color:var(--lo-ink)}
+.lo-proofbar{display:flex;align-items:center;justify-content:center;gap:7px;margin:7px 16px 0;background:var(--lo-card);
+  border-radius:12px;padding:7px 9px;flex-wrap:wrap}
+.lo-proofbar span{display:inline-flex;align-items:center;gap:5px;font:600 11.8px/1 'Plus Jakarta Sans',sans-serif;color:var(--lo-ink2);white-space:nowrap}
+.lo-proofbar span b{color:var(--lo-ink);font-weight:700}
+.lo-proofbar svg{width:12px;height:12px;fill:var(--lo-gold)}
+.lo-proofbar i{width:1px;height:12px;background:#33333A}
+
+.lo-carou{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  padding:10px 0 2px;margin-top:2px}
+.lo-carou::-webkit-scrollbar{display:none}
+.lo-carou .pad{flex:none;width:18px}
+.lo-pc{flex:none;width:310px;scroll-snap-align:center;background:var(--lo-card);border-radius:var(--r-card);
+  padding:14px 12px 12px;border:2px solid transparent;position:relative;transition:.2s}
+.lo-pc.best{background:var(--lo-hl);border-color:var(--lo-purple)}
+.lo-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--lo-lime);color:#0A2A00;
+  border-radius:9px;padding:4px 11px;display:inline-flex;align-items:center;gap:5px;
+  font:700 12.5px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.lo-badge svg{width:12px;height:12px;stroke:#0A2A00;stroke-width:2;fill:none}
+.lo-pn{text-align:center;font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.lo-pold{text-align:center;font-size:14px;color:var(--lo-ink3);text-decoration:line-through;margin-top:3px;font-weight:500;min-height:17px}
+.lo-pp{text-align:center;margin-top:1px}
+.lo-pp b{font-size:27px;font-weight:600;letter-spacing:-.02em;color:var(--lo-ink)}
+.lo-pp span{font-size:15px;color:var(--lo-ink2);font-weight:500}
+.lo-pb{text-align:center;font-size:12.5px;color:var(--lo-ink3);margin-top:2px;font-weight:500;min-height:15px}
+.lo-pd{font-size:13px;font-weight:700;color:var(--lo-ink);margin-top:8px;line-height:1.25}
+.lo-pf{list-style:none;margin:7px 0 0;display:flex;flex-direction:column;gap:4px}
+.lo-pf li{display:flex;gap:7px;font-size:12.2px;line-height:1.28;color:var(--lo-ink2)}
+.lo-pf li::before{content:'•';color:var(--lo-ink3);flex:none}
+.lo-pf li b{color:var(--lo-ink);font-weight:700}
+.lo-dots{display:flex;gap:7px;justify-content:center;margin-top:8px;padding-bottom:10px}
+.lo-dots i{width:7px;height:7px;border-radius:50%;background:#3C3C44;transition:.25s}
+.lo-dots i.on{background:#fff}
+.lo-links{margin:18px 18px 0;padding-top:4px}
+.lo-links .k{font-size:17px;font-weight:600;color:var(--lo-ink)}
+.lo-links .r{display:flex;align-items:center;gap:11px;border-top:1px solid var(--lo-line);margin-top:10px;padding:14px 0;
+  font-size:15px;color:var(--lo-ink2);font-weight:500}
+.lo-links .r svg{width:20px;height:20px;stroke:var(--lo-ink2);stroke-width:1.8;fill:none}
+.lo-legal{display:flex;justify-content:center;gap:16px;margin-top:9px}
+.lo-legal a{font-size:11.5px;color:var(--lo-ink3);text-decoration:none;font-weight:500}
+
+/* offer sheet */
+.scr--offer{background:var(--lo-bg)}
+.scr--offer .scr-top{padding:52px 20px 0}
+.lo-oh{font-size:27px;line-height:1.16;font-weight:600;letter-spacing:-.028em;text-align:center;color:var(--lo-ink);margin:14px 6px 0}
+.lo-osub{font-size:14px;line-height:1.42;color:var(--lo-ink3);text-align:center;margin:8px 8px 0;font-weight:500}
+.lo-ocard{background:var(--lo-card);border:2px solid var(--lo-gold);border-radius:var(--r-card);padding:22px 15px 15px;margin-top:20px;position:relative}
+.lo-obadge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--lo-gold);color:#241D00;
+  border-radius:9px;padding:4px 12px;font:700 12.5px/1 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.lo-save{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:12px;background:#101010;border-radius:12px;padding:10px 12px;
+  font-size:12.5px;color:var(--lo-ink2);font-weight:500;text-align:center;line-height:1.4}
+.lo-save b{color:var(--lo-gold);font-weight:700}
+
+/* blueprints — their real screen */
+.scr--bp{background:var(--lo-bg)}
+.scr--bp .scr-top{padding:52px 0 0}
+.lo-bphead{display:flex;align-items:center;gap:10px;background:var(--lo-card);border-radius:0;padding:14px 18px;margin:0}
+.lo-bphead .t{flex:1;text-align:center;font-size:19px;font-weight:600;letter-spacing:-.015em;display:flex;align-items:center;justify-content:center;gap:9px}
+.lo-bphead .t svg{width:20px;height:20px;stroke:var(--lo-ink);stroke-width:1.8;fill:none}
+.lo-bphead .x svg{width:22px;height:22px;stroke:var(--lo-ink);stroke-width:2;fill:none;stroke-linecap:round}
+.scr--bp .scr-body{padding:0}
+.lo-bpimg{display:block;width:100%;height:auto}
+.lo-bph2{font-size:19px;font-weight:500;letter-spacing:-.015em;margin:18px 18px 0;line-height:1.3}
+.lo-bpc{background:var(--lo-card);border-radius:12px;padding:14px 16px;margin:11px 18px 0;font-size:14.5px;line-height:1.42;color:var(--lo-ink2);font-weight:500}
+
+/* ============ light mode — approximated: their app ships dark ============ */
+.phone-in.light{--lo-bg:#FFFFFF;--lo-bg2:#F7F7F8;--lo-card:#F1F1F4;--lo-chip:#ECECF0;--lo-chip2:#E7E7EC;
+  --lo-line:#DEDEE4;--lo-field:#F1F1F4;--lo-hl:#EFEBFF;--lo-ink:#0B0B0D;--lo-ink2:#45454E;--lo-ink3:#75757F;
+  --lo-gold:#8A6B00;--lo-lime:#2E7D12;--lo-purple-lt:#4B33C4;background:var(--lo-bg)}
+.phone-in.light .screenwrap{background:var(--lo-bg)}
+.phone-in.light .lo-wmark{filter:invert(1)}
+.phone-in.light .lo-back,.phone-in.light .lo-pill,.phone-in.light .lo-rd{border-color:#C8C8D0}
+.phone-in.light .lo-rd{border-color:#C8C8D0}
+.phone-in.light .lo-bar{background:#E9E9EE}
+.phone-in.light .lo-bar.hl{background:var(--lo-hl)}
+.phone-in.light .lo-bar.hl b{color:#7A5E00}
+.phone-in.light .lo-badge{background:#2E7D12;color:#fff}
+.phone-in.light .lo-badge svg{stroke:#fff}
+.phone-in.light .lo-obadge{background:#8A6B00;color:#fff}
+.phone-in.light .lo-ocard{border-color:#8A6B00}
+.phone-in.light .lo-save{background:#E9E9EE}
+.phone-in.light .lo-save b{color:#7A5E00}
+.phone-in.light .lo-prompt{background:rgba(255,255,255,.88);border-color:rgba(0,0,0,.1)}
+.phone-in.light .lo-hero .bpill{background:rgba(255,255,255,.86);color:#0B0B0D}
+.phone-in.light .lo-hero .bpill em{background:#DEDEE4;color:#0B0B0D}
+.phone-in.light .lo-g4 span{background:rgba(0,0,0,.55);color:#fff}
+.phone-in.light .lo-dots i{background:#C8C8D0}
+.phone-in.light .lo-dots i.on{background:#0B0B0D}
+.phone-in.light .lo-ls{color:#9A9AA4}
+.phone-in.light .lo-ls .d{border-color:#C8C8D0}
+.phone-in.light .lo-shim{background:#E9E9EE}
+.phone-in.light .lo-btn[disabled]{background:#DCD6F5;color:#8C86B0}
+.phone-in.light .scr--pay .scr-foot{border-top-color:rgba(0,0,0,.08)}
+.phone-in.light .lo-proofbar i,.phone-in.light .lo-plat i{background:#C8C8D0}
+.phone-in.light .lo-bphead{background:#F1F1F4}
+.phone-in.light .lo-canva{color:#0B0B0D}
+
+/* ============ prototype toolbar, walkthrough, QR ============ */
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px}
+.seg{display:inline-flex;align-items:center;background:var(--surf);border:1px solid var(--hair);border-radius:20px;padding:3px;gap:2px}
+.seg span{font:700 10px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);padding:0 6px 0 8px}
+.seg button{padding:6px 11px;border-radius:16px;font:600 12px/1 'Plus Jakarta Sans',sans-serif;color:var(--ink2);transition:.14s}
+.seg button.on{background:#fff;color:#0B0B0D}
+.demo-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:20px;background:var(--accent);color:#fff;
+  font:700 12px/1 'Plus Jakarta Sans',sans-serif}
+.demo-cap{width:390px;max-width:calc(100vw - 24px);background:var(--surf);border:1px solid var(--hair);border-radius:16px;padding:14px 14px 12px;
+  display:flex;align-items:center;gap:12px;position:relative;overflow:hidden}
+.demo-cap .bar{position:absolute;left:0;top:0;right:0;height:3px;background:rgba(255,255,255,.1)}
+.demo-cap .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear}
+.demo-cap p{flex:1;font-size:13.5px;line-height:1.45;color:var(--ink);margin:0;font-weight:500}
+.demo-cap button{font:700 12px/1 'Plus Jakarta Sans',sans-serif;color:var(--ink2);padding:7px 10px;border-radius:12px;border:1px solid var(--hair2);flex:none}
+.finger{position:absolute;z-index:90;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.3);
+  border:2px solid rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:none;opacity:0;left:50%;top:60%;
+  transition:left .32s cubic-bezier(.4,0,.2,1),top .32s cubic-bezier(.4,0,.2,1),opacity .2s,transform .15s}
+.finger.show{opacity:1}
+.finger.press{transform:scale(.78);background:rgba(255,255,255,.5)}
+.qr{display:flex;align-items:center;gap:12px;background:var(--surf);border:1px solid var(--hair);border-radius:16px;padding:10px 16px 10px 10px;text-align:left}
+.qr img{width:123px;height:123px;display:block;image-rendering:pixelated;border-radius:6px}
+.qr span{font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.qr b{display:block;color:var(--ink);font-size:13.5px}
+@media(max-width:1080px){.qr{display:none}}
+
+#view-proto .tools{order:0} #view-proto .demo-cap{order:1} #view-proto .phone{order:2} #view-proto .chips{order:3}
+#view-proto .chiphint{order:4} #view-proto .qr{order:5}
+.cta-row .qr{order:2}
+
+/* on a phone: the prototype is the screen */
+@media(max-width:500px){
+  #view-proto .phonecol{padding:0 0 28px;gap:14px}
+  #view-proto .phone{width:100vw;height:calc(100svh - 58px);min-height:620px;border:0;border-radius:0;box-shadow:none;order:1}
+  #view-proto .phone-in{border-radius:0}
+  #view-proto .island,#view-proto .sbar,#view-proto .homebar{display:none}
+  #view-proto .scr-top{padding-top:16px}
+  #view-proto .scr--pay .scr-top{padding-top:14px}
+  #view-proto .scr--offer .scr-top{padding-top:14px}
+  #view-proto .scr--bp .scr-top{padding-top:12px}
+  #view-proto .scr-foot{padding-bottom:16px}
+  #view-proto .tools{order:3;padding:0 12px}
+  #view-proto .demo-cap{position:fixed;left:12px;right:12px;bottom:12px;width:auto;max-width:none;z-index:95}
+  #view-proto .chips{order:4;padding:0 12px}
+  #view-proto .chiphint{order:5}
+}
+
+/* overview extras */
+.herobtns{display:flex;justify-content:center;margin-top:30px}
+.ghostbtn{display:inline-flex;align-items:center;gap:10px;background:var(--surf);border:1px solid var(--hair2);color:var(--ink);font-size:14px;
+  font-weight:700;padding:9px 20px 9px 9px;border-radius:30px;transition:.16s}
+.ghostbtn:hover{border-color:var(--accent)}
+.ghostbtn .pl{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.ghostbtn .pl svg{width:12px;height:12px;fill:#fff;margin-left:2px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:470px;margin:0 auto}
+.chip{padding:7px 13px;border-radius:20px;border:1px solid var(--hair2);background:var(--surf);
+  font:600 12px/1 'Plus Jakarta Sans',sans-serif;color:var(--ink2);transition:.14s}
+.chip:hover{color:var(--ink);border-color:#4A4A55}
+.chip.offer{border-style:dashed;border-color:var(--accent);color:var(--accent-lift)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;border-style:solid}
+.chiphint{text-align:center;font-size:11px;color:var(--ink3);margin:0;max-width:430px}
+
+/* ============ the short panel ============ */
+.pn{padding:30px 30px 60px}
+.pn-n{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.pn-n.ctx{color:var(--panel-muted)}
+.pn-t{font-size:23px;line-height:1.18;font-weight:700;letter-spacing:-.028em;margin:8px 0 0;color:var(--panel-ink)}
+.pn-hyp{font-size:15px;line-height:1.62;color:#2E2F38;margin:16px 0 0}
+.pn-hyp b{font-weight:700;color:var(--panel-ink)}
+.pn-out{margin-top:22px;border-top:1px solid var(--panel-line);padding-top:18px}
+.pn-out .lab{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--panel-muted)}
+.pn-out .v{font-size:31px;font-weight:700;letter-spacing:-.035em;color:var(--accent-ink);margin-top:7px;line-height:1}
+.pn-kept{margin-top:22px;font-size:12.5px;line-height:1.55;color:var(--panel-muted)}
+.pn-kept b{color:#2E2F38;font-weight:700}
+.pn-foot{font-size:11.5px;line-height:1.55;color:var(--panel-muted);border-top:1px solid var(--panel-line);
+  padding-top:14px;margin-top:26px}
+.pn-sep{height:1px;background:var(--panel-line);margin:26px 0}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-in">
+    <div class="nav-brand">
+      <img class="mk" src="img/wordmark.png" alt="Leonardo.Ai">
+      <b>Growth Audit</b><span>· Leonardo.Ai</span>
+    </div>
+    <div class="nav-links">
+      <button class="on" data-view="over">Overview</button>
+      <button data-view="proto">Prototype</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= OVERVIEW ======================= -->
+<div class="view on" id="view-over">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Growth Audit · December 2026</div>
+    <h1>Leonardo.Ai</h1>
+    <p class="lede">Five ideas to unlock more revenue from the traffic you already have.</p>
+    <div class="meta">Prepared by <b>Adapty</b> · based on your live iOS flow and your App Store listing</div>
+    <div class="herobtns"><button class="ghostbtn" data-demo><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>Watch the 30-second walkthrough</button></div>
+    <div class="stats">
+      <div class="stat"><b>30,000+</b><span>apps run subscriptions<br>on Adapty</span></div>
+      <div class="stat"><b>5</b><span>ideas, each rebuilt<br>as a working screen</span></div>
+      <div class="stat"><b>0</b><span>design changes<br>to your art direction</span></div>
+    </div>
+
+    <div class="fb">
+      <div class="fb-k">Built in Adapty Flow Builder</div>
+      <div class="fb-i">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <p><b>Millions of dollars</b> in subscription revenue pass through Flow Builder every month.</p>
+      </div>
+      <div class="fb-i">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <p><b>Nearly 500 apps</b> actively build their paywalls and onboarding in it — plenty of them past $100K MRR.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-k">What this is</div>
+    <h2>We opened Leonardo.Ai the way a new user does, then rebuilt the parts we think are leaving money on the table.</h2>
+    <p class="body">Adapty powers subscriptions for <b>30,000+ apps</b>, so we get to see what actually moves conversion and ARPU across the market rather than inside one app. We pointed that at Leonardo.Ai: installed it, went through the first screens, read your App Store listing and your in-app Subscriptions screen, and looked for gaps between what you already have and what you currently show people.</p>
+    <p class="body">What follows is five ideas — not fifteen. Each one is a hypothesis you can A/B test, and each one is built into a clickable prototype so you can see it rather than imagine it. <b>The prototype uses your design, not ours.</b></p>
+
+    <div class="notes">
+      <div class="note">
+        <h4>We did not redesign your app</h4>
+        <p>Every screen in the prototype is yours — your black, your purple, your plan carousel, the Monthly / Yearly toggle, the gold and lime plan names, the Best Offer badge, your sign-up screen and your Blueprints intro. Only the order changed, plus a few things you already own but do not show at the right moment.</p>
+      </div>
+      <div class="note">
+        <h4>You may have tested some of this</h4>
+        <p>We are working from the outside, so we cannot see your experiment history. If one of these is something you have already run, tell us — we will go deeper on the rest rather than repeat it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-k">The five ideas</div>
+    <h2>Ranked by what we would test first.</h2>
+    <p class="body">Each one links straight to the screen in the prototype.</p>
+
+    <div class="ideas">
+      <button class="idea" data-jump="welcome">
+        <span class="no">01</span>
+        <span>
+          <h3>Let people in before the account</h3>
+          <p>Today the very first screen is Sign Up or Log In. Google, Apple or Microsoft, or an email, a password that has to pass five rules, a verification code and a username — all before anyone has seen a single image the app can make. The account is worth having. It is just worth asking for after someone wants one.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +8% · ARPU +17%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="offer">
+        <span class="no">02</span>
+        <span>
+          <h3>Catch the close with Essential</h3>
+          <p>Your Subscriptions screen opens on Premium at $32.08 a month. Close it and nothing happens. Essential is a real plan at $13.33 a month billed $159.99 yearly — a $19 gap — and it is three swipes away in a carousel most people never reach. Show it on the way out.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>ARPU +10–15%</b><span>second chance</span></span>
+      </button>
+
+      <button class="idea" data-jump="payoff">
+        <span class="no">03</span>
+        <span>
+          <h3>Turn three taps into a ready-made Blueprint</h3>
+          <p>Onboarding asks nothing today — it collects an account and then shows the Blueprints intro to everybody. Ask what they want to make, what look they want and how often they will create, then hand them a Blueprint, a written prompt and their own token maths before the price appears.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–15%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="paywall">
+        <span class="no">04</span>
+        <span>
+          <h3>Name what they asked for in the headline</h3>
+          <p>“Unlock the power of Leonardo.Ai” says the same thing to a portrait photographer, a concept artist and someone making a New Year card. The flow already knows which one they are by this point. Put it in the headline and in the order of the feature list.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +15–20%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="paywall">
+        <span class="no">05</span>
+        <span>
+          <h3>Move your 4.8 to where the money is</h3>
+          <p>You are at 4.8 from 12K ratings and #72 in Graphics &amp; Design. None of that appears anywhere in the app — not on the first screen, not on the Subscriptions screen where someone is deciding whether to spend $384.99.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–15%</b><span>to purchase</span></span>
+      </button>
+    </div>
+
+    <div class="band">
+      <div class="txt">
+        <div class="lab">Potential outcome</div>
+        <p>Run together, these five move the same funnel at three points — what someone has to give up before they see anything, what the paywall says when it arrives, and what happens when they say no.</p>
+      </div>
+      <div class="nums">
+        <div><b>+25%</b><span>CR to purchase</span></div>
+        <div><b>+30%</b><span>ARPU</span></div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <div class="qr"><img src="img/qr.svg" alt="QR code for the prototype"><span><b>Or open it on your phone</b>Scan to try the flow in your hand.</span></div>
+      <button class="bigbtn" data-view="proto">Open the prototype
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <div class="wrap">
+    Impact ranges are Adapty's expected effect from teardowns and A/B tests across subscription apps — not measured lift for Leonardo.Ai. Every price, rating, plan name and feature line here and in the prototype comes from Leonardo.Ai's own App Store listing and in-app Subscriptions screen.
+  </div>
+</div>
+</div><!-- /view-over -->
+
+<!-- ======================= PROTOTYPE ======================= -->
+<div class="view" id="view-proto">
+<div class="stage">
+  <div class="phonecol">
+    <div class="tools" id="tools">
+      <div class="seg" id="segTheme"><button data-theme="dark" class="on">Dark</button><button data-theme="light">Light</button></div>
+      <button class="demo-btn" id="demoBtn"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>30-sec walkthrough</button>
+    </div>
+    <div class="demo-cap hidden" id="demoCap">
+      <div class="bar"><i id="demoProg"></i></div>
+      <p id="demoTxt"></p>
+      <button id="demoStop">Stop</button>
+    </div>
+    <div class="phone">
+      <div class="phone-in" id="phoneIn">
+        <div class="island"></div>
+        <div class="sbar light" id="sbar">
+          <span>9:41</span>
+          <span class="glyphs">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7.5" width="3" height="3.5" rx="1"/><rect x="4.5" y="5.5" width="3" height="5.5" rx="1"/><rect x="9" y="3" width="3" height="8" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M8 10.5 5.6 7.9a3.4 3.4 0 0 1 4.8 0L8 10.5Zm0-5.6a6.4 6.4 0 0 0-4.5 1.9L1.7 4.9a9 9 0 0 1 12.6 0l-1.8 1.9A6.4 6.4 0 0 0 8 4.9Z"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="20" height="10.8" rx="3" stroke="currentColor" stroke-opacity=".5"/><rect x="2.2" y="2.2" width="16.5" height="7.6" rx="1.8" fill="currentColor"/><path d="M22.3 4.1v3.8a2 2 0 0 0 0-3.8Z" fill="currentColor" fill-opacity=".5"/></svg>
+          </span>
+        </div>
+        <div class="homebar light" id="homebar"></div>
+        <div class="finger" id="finger"></div>
+        <div class="screenwrap">
+
+<!-- WELCOME -->
+<section class="scr" data-id="welcome">
+  <div class="scr-top">
+    <img class="lo-wmark" src="img/wordmark.png" alt="Leonardo.Ai">
+    <div class="lo-canva">by <b>Canva</b></div>
+    <p class="lo-tag">Create stunning art with the help of AI</p>
+  </div>
+  <div class="scr-body">
+    <div class="lo-grid4">
+      <div class="lo-g4"><img src="img/tile-photo.png" alt=""><span>Create</span></div>
+      <div class="lo-g4"><img src="img/tile-illus.png" alt=""><span>Remix</span></div>
+      <div class="lo-g4"><img src="img/tile-video.png" alt=""><span>Video</span></div>
+      <div class="lo-g4"><img src="img/tile-blueprint.png" alt=""><span>Blueprints</span></div>
+    </div>
+    <div class="lo-proofrow">
+      <span class="lo-pr"><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><b>4.8</b> · 12K ratings</span>
+      <span class="lo-pr"><b>#72</b> in Graphics &amp; Design</span>
+    </div>
+  </div>
+  <div class="scr-foot">
+    <button class="lo-btn" data-go="make">Start creating</button>
+    <p class="lo-ghost" style="margin-top:12px;font-weight:500">Already have an account? <span class="lo-link">Log in</span></p>
+  </div>
+</section>
+
+<!-- WHAT TO MAKE -->
+<section class="scr" data-id="make">
+  <div class="scr-top">
+    <div class="lo-nav">
+      <button class="lo-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="lo-prog"><i style="width:33%"></i></div>
+    </div>
+    <h2 class="lo-h">What do you want<br>to make first?</h2>
+    <p class="lo-sub">We will start you on a Blueprint for it.</p>
+  </div>
+  <div class="scr-body"><div class="lo-tiles" id="makeGrid"></div></div>
+  <div class="scr-foot"><button class="lo-btn" id="makeBtn" data-go="style">Continue</button></div>
+</section>
+
+<!-- STYLE -->
+<section class="scr" data-id="style">
+  <div class="scr-top">
+    <div class="lo-nav">
+      <button class="lo-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="lo-prog"><i style="width:66%"></i></div>
+    </div>
+    <h2 class="lo-h">Pick a look</h2>
+    <p class="lo-sub">It becomes the first line of your prompt.</p>
+  </div>
+  <div class="scr-body">
+    <div class="lo-chips" id="styleGrid"></div>
+    <div class="lo-preview">
+      <img id="stylePrev" src="img/tile-photo.png" alt="">
+      <div class="lo-prompt">
+        <p id="promptTxt"></p>
+        <span class="lo-send"><svg viewBox="0 0 24 24"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></span>
+      </div>
+    </div>
+  </div>
+  <div class="scr-foot"><button class="lo-btn" data-go="pace">Continue</button></div>
+</section>
+
+<!-- PACE -->
+<section class="scr" data-id="pace">
+  <div class="scr-top">
+    <div class="lo-nav">
+      <button class="lo-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="lo-prog"><i style="width:100%"></i></div>
+    </div>
+    <h2 class="lo-h">How often will<br>you create?</h2>
+    <p class="lo-sub">This sets your Fast Token budget.</p>
+  </div>
+  <div class="scr-body"><div class="lo-rows" id="paceList"></div></div>
+  <div class="scr-foot"><button class="lo-btn" data-go="loader">Build my studio</button></div>
+</section>
+
+<!-- LOADER -->
+<section class="scr" data-id="loader">
+  <div class="scr-top" style="padding-top:0"></div>
+  <div class="scr-body">
+    <div class="lo-loadwrap">
+      <div class="lo-shim"><img id="loadImg" src="img/tile-photo.png" alt=""></div>
+      <h2 class="lo-load-h">Setting up your studio…</h2>
+      <div class="lo-lsteps" id="loadSteps">
+        <div class="lo-ls"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span id="ls1"></span></div>
+        <div class="lo-ls"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span id="ls2"></span></div>
+        <div class="lo-ls"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span id="ls3"></span></div>
+        <div class="lo-ls"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span id="ls4"></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="scr-foot" style="padding-bottom:20px"></div>
+</section>
+
+<!-- PAYOFF -->
+<section class="scr" data-id="payoff">
+  <div class="scr-top">
+    <h2 class="lo-h c">Your studio is ready</h2>
+    <p class="lo-sub c" id="payoffSub"></p>
+  </div>
+  <div class="scr-body">
+    <div class="lo-card">
+      <div class="lo-hero">
+        <img id="payoffImg" src="img/tile-photo.png" alt="">
+        <span class="bpill"><em id="payoffTag">BLUEPRINT</em><span id="payoffName"></span></span>
+      </div>
+      <div class="lo-prompt" style="position:static;margin-top:11px;background:#101010">
+        <p id="promptTxt2"></p>
+        <span class="lo-send"><svg viewBox="0 0 24 24"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></span>
+      </div>
+    </div>
+    <div class="lo-tok">
+      <div class="k">Your Fast Token budget</div>
+      <p id="tokLine"></p>
+      <div class="lo-bars">
+        <div class="lo-bar"><small>On Free</small><b id="tokFree"></b></div>
+        <div class="lo-bar hl"><small>On Essential</small><b>8,500 / mo</b></div>
+      </div>
+    </div>
+    <div class="lo-proofrow" style="margin-top:12px">
+      <span class="lo-pr"><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><b>4.8</b> · 12K ratings</span>
+      <span class="lo-pr"><b>#72</b> in Graphics &amp; Design</span>
+    </div>
+  </div>
+  <div class="scr-foot">
+    <p class="lo-helper">Your setup is saved on this device.</p>
+    <button class="lo-btn" data-go="signup">Make my first image</button>
+  </div>
+</section>
+
+<!-- SIGN UP — their real screen, moved here -->
+<section class="scr" data-id="signup">
+  <div class="scr-top">
+    <div class="lo-nav">
+      <button class="lo-back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="lo-navt">Sign Up</div>
+      <div style="width:46px"></div>
+    </div>
+    <h2 class="lo-h">Save your studio</h2>
+    <p class="lo-sub" id="signupSub"></p>
+  </div>
+  <div class="scr-body">
+    <div class="lo-social">
+      <div class="lo-so"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.2a5.3 5.3 0 0 1-2.3 3.5v2.9h3.7c2.2-2 3.4-5 3.4-8.6z"/><path fill="#34A853" d="M12 24c3.1 0 5.7-1 7.6-2.8l-3.7-2.9c-1 .7-2.3 1.1-3.9 1.1-3 0-5.5-2-6.4-4.7H1.8v3C3.7 21.4 7.6 24 12 24z"/><path fill="#FBBC05" d="M5.6 14.7a7.2 7.2 0 0 1 0-4.6v-3H1.8a12 12 0 0 0 0 10.7l3.8-3z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.2.6 4.4 1.7l3.3-3.3C17.7 1.2 15.1 0 12 0 7.6 0 3.7 2.6 1.8 6.2l3.8 3c.9-2.8 3.4-4.4 6.4-4.4z"/></svg>Google</div>
+      <div class="lo-so"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.1 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.2 1.3-2.5 1.3-2.5s-2.5-1-2.5-3.6zM14.9 5.2c.6-.8 1-1.9.9-3-.9 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.9-1.3z"/></svg>Apple</div>
+      <div class="lo-so"><svg viewBox="0 0 24 24"><path fill="#F25022" d="M2 2h9.3v9.3H2z"/><path fill="#7FBA00" d="M12.7 2H22v9.3h-9.3z"/><path fill="#00A4EF" d="M2 12.7h9.3V22H2z"/><path fill="#FFB900" d="M12.7 12.7H22V22h-9.3z"/></svg>Microsoft</div>
+    </div>
+    <div class="lo-or">OR</div>
+    <div class="lo-field"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg><span>Email address</span></div>
+    <div class="lo-field"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>New password</span></div>
+    <div class="lo-ckrow"><button class="lo-ckb on" data-ck><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button><p>Allow Leonardo.Ai to send me marketing emails such as newsletters &amp; updates</p></div>
+    <div class="lo-ckrow"><button class="lo-ckb on" data-ck><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></button><p>I have read and agree to the <span class="lo-link">Terms of Service</span> and <span class="lo-link">Privacy Policy</span></p></div>
+  </div>
+  <div class="scr-foot">
+    <button class="lo-btn" data-go="paywall">Sign Up</button>
+  </div>
+</section>
+
+<!-- PAYWALL — their carousel -->
+<section class="scr scr--pay" data-id="paywall">
+  <div class="scr-top">
+    <div class="lo-nav">
+      <button class="lo-back" id="payClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="lo-navt">Subscriptions</div>
+      <div class="lo-pill">Restore</div>
+    </div>
+    <div class="lo-cur">
+      <span class="c1">Current Plan <b>Free</b></span>
+      <span class="c2">Token Breakdown <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
+    </div>
+  </div>
+  <div class="scr-body">
+    <h2 class="lo-payh" id="payH"></h2>
+    <div class="lo-plat">
+      <svg viewBox="0 0 24 24"><path d="M21 3H3a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h7v2H7v2h10v-2h-3v-2h7a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zm-1 11H4V5h16z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M16 1H8a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 18H8V5h8z"/></svg>
+      <i></i>
+      <svg viewBox="0 0 24 24"><path d="M6 18a1 1 0 0 0 1 1h1v3.5a1.5 1.5 0 0 0 3 0V19h2v3.5a1.5 1.5 0 0 0 3 0V19h1a1 1 0 0 0 1-1V8H6zM3.5 8A1.5 1.5 0 0 0 2 9.5v6a1.5 1.5 0 0 0 3 0v-6A1.5 1.5 0 0 0 3.5 8m17 0A1.5 1.5 0 0 0 19 9.5v6a1.5 1.5 0 0 0 3 0v-6A1.5 1.5 0 0 0 20.5 8m-4.9-5.3 1.3-1.3a.3.3 0 0 0-.4-.4l-1.4 1.4A5.9 5.9 0 0 0 12 1.8c-1.1 0-2.1.3-3 .8L7.5 1a.3.3 0 1 0-.4.4l1.3 1.3A5.7 5.7 0 0 0 6 7h12a5.7 5.7 0 0 0-2.4-4.3M9.8 5H8.7V3.9h1.1zm5.5 0h-1.1V3.9h1.1z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M17.1 12.7c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.2 1.3-2.5 1.3-2.5s-2.5-1-2.5-3.6zM14.9 5.2c.6-.8 1-1.9.9-3-.9 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.9-1.3z"/></svg>
+    </div>
+    <p class="lo-plats">One subscription, all platforms</p>
+    <div class="lo-seg" id="cycleSeg">
+      <button data-cycle="month">Monthly</button>
+      <button data-cycle="year" class="on">Yearly (20% off)</button>
+    </div>
+    <div class="lo-proofbar">
+      <span><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><b>4.8</b> · 12K ratings</span><i></i>
+      <span><b>#72</b> in Graphics &amp; Design</span>
+    </div>
+    <div class="lo-carou" id="carou"></div>
+    <div class="lo-dots" id="payDots"></div>
+  </div>
+  <div class="scr-foot">
+    <p class="lo-helper" id="payHelper"></p>
+    <button class="lo-btn" id="payCta"></button>
+    <div class="lo-legal"><a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#">FAQs</a><a href="#">Restore</a></div>
+  </div>
+</section>
+
+<!-- OFFER ON CLOSE -->
+<section class="scr sheet scr--offer" data-id="offer">
+  <div class="scr-top">
+    <div class="lo-nav">
+      <div style="width:46px"></div>
+      <div class="lo-navt">One more thing</div>
+      <button class="lo-back" id="offClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <h2 class="lo-oh">Premium is not the<br>only way in</h2>
+    <p class="lo-osub" id="offSub"></p>
+  </div>
+  <div class="scr-body">
+    <div class="lo-ocard">
+      <span class="lo-obadge">Yearly · 20% off</span>
+      <div class="lo-pn" style="color:var(--lo-gold)">Essential</div>
+      <div class="lo-pold">$15.99</div>
+      <div class="lo-pp"><b>$13.33</b> <span>/ month</span></div>
+      <div class="lo-pb">$159.99 billed yearly</div>
+      <ul class="lo-pf" style="margin-top:16px">
+        <li><b>8,500 Fast Tokens</b> / month</li>
+        <li>Private creations</li>
+        <li>Enhanced Quality Generation and Upscaling</li>
+        <li>25,000 token bank capacity</li>
+        <li>Train 10 personal AI models / month</li>
+      </ul>
+    </div>
+    <div class="lo-save" id="offSave"></div>
+  </div>
+  <div class="scr-foot">
+    <p class="lo-helper">Switch to Premium any time. <b>One subscription, all platforms.</b></p>
+    <button class="lo-btn" id="offCta">Subscribe · $159.99 / year</button>
+    <button class="lo-ghost" id="offNo">No thanks</button>
+  </div>
+</section>
+
+<!-- BLUEPRINTS — their real screen -->
+<section class="scr scr--bp" data-id="blueprints">
+  <div class="scr-top">
+    <div class="lo-bphead">
+      <div style="width:22px"></div>
+      <div class="t"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4M4 4h6M4 4v6"/><circle cx="18" cy="18" r="2.5"/></svg>Introducing Blueprints</div>
+      <button class="x"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+  </div>
+  <div class="scr-body">
+    <img class="lo-bpimg" src="img/bp-hero.png" alt="">
+    <h3 class="lo-bph2">Ready-made workflows that make AI simple</h3>
+    <div class="lo-bpc">Blueprints remove the AI learning curve, delivering quick and easy results in a tap.</div>
+    <div class="lo-bpc">They’re a creative launchpad to explore, experiment, and expand your creativity.</div>
+    <div class="lo-bpc">Simply open a Blueprint, add your inputs, and watch your idea come to life.</div>
+  </div>
+  <div class="scr-foot"><button class="lo-btn">Try Blueprints</button></div>
+</section>
+
+        </div><!-- /screenwrap -->
+      </div><!-- /phone-in -->
+    </div><!-- /phone -->
+
+    <div class="chips" id="chips"></div>
+    <p class="chiphint">Every chip lands on a prospect who has already answered — jump straight to the paywall or the offer.</p>
+    <div class="qr"><img src="img/qr.svg" alt="QR code for the prototype"><span><b>Open it on your phone</b>Scan to try the flow in your hand.</span></div>
+  </div>
+  <div class="panelcol"><div class="pn" id="panel"></div></div>
+</div>
+</div><!-- /view-proto -->
+
+<script>
+/* ================= their data, from their own published screens ================= */
+var MAKES = [
+  {k:'photo', l:'Photoreal portraits', h:'photoreal portraits', img:'img/tile-photo.png',
+   bp:'Portrait Studio', prompt:'portrait, shot on 35mm, soft daylight'},
+  {k:'illus', l:'Illustration &amp; art', h:'illustration and concept art', img:'img/tile-illus.png',
+   bp:'Illustration Remix', prompt:'character illustration, bold ink lines, flat colour'},
+  {k:'video', l:'Video from a still', h:'video from a still', img:'img/tile-video.png',
+   bp:'Image to Video', prompt:'slow push-in, wind in the hair, 5 seconds'},
+  {k:'cards', l:'Festive cards &amp; GIFs', h:'festive cards and GIFs', img:'img/art-newyear.png',
+   bp:'New Year’s Fireworks', prompt:'fireworks over the harbour, hand-lettered greeting'}
+];
+var MK={}; MAKES.forEach(function(m){ MK[m.k]=m; });
+var STYLES = [
+  {k:'cine', l:'Cinematic', p:'A cinematic'},
+  {k:'anime', l:'Anime', p:'An anime-styled'},
+  {k:'3d', l:'3D render', p:'A glossy 3D-rendered'},
+  {k:'film', l:'Vintage film', p:'A grainy 35mm'},
+  {k:'studio', l:'Studio product', p:'A clean studio-lit'},
+  {k:'sketch', l:'Sketch', p:'A pencil-sketched'}
+];
+var ST={}; STYLES.forEach(function(s){ ST[s.k]=s; });
+var PACES = [
+  {k:'daily', l:'Every day', s:'A run of images most mornings', d:7},
+  {k:'most',  l:'Most days', s:'Five or so days a week', d:5},
+  {k:'few',   l:'A couple of days a week', s:'When a project needs it', d:2},
+  {k:'rare',  l:'Now and then', s:'A few times a month', d:1}
+];
+var PC={}; PACES.forEach(function(p){ PC[p.k]=p; });
+
+/* plans — every price, name and feature line is from their own Subscriptions screen */
+var PLANS = [
+ {k:'free', name:'Free', col:'var(--lo-ink)', m:'$0.00', ym:'$0.00', old:'', yb:'',
+  cta:'Start Generating', d:'For casual creators who want to explore AI art',
+  f:['<b>150 Fast Tokens</b> / day (no rollover)','Public images only','Basic quality','Limited access to references','1 personal collection']},
+ {k:'essential', name:'Essential', col:'var(--lo-gold)', m:'$15.99', ym:'$13.33', old:'$15.99', yb:'$159.99 billed yearly',
+  yTotal:'$159.99 / year', mTotal:'$15.99 / month', d:'For hobbyists creating regularly',
+  f:['<b>8,500 Fast Tokens</b> / month','Private creations','Enhanced Quality Generation and Upscaling','25,000 token bank capacity','Up to 5 pending generations','Up to 2 simultaneous generations','Train 10 personal AI models / month']},
+ {k:'premium', name:'Premium', col:'var(--lo-lime)', best:true, m:'$39.99', ym:'$32.08', old:'$39.99', yb:'$384.99 billed yearly',
+  yTotal:'$384.99 / year', mTotal:'$39.99 / month', d:'For professionals and small businesses',
+  f:['<b>25,000 Fast Tokens</b> / month','Unlimited* Relaxed Image Generations','Enhanced Quality Generation and Upscaling','75,000 token bank capacity','Up to 10 pending generations','Up to 3 simultaneous generations','Train 20 personal AI models / month']},
+ {k:'ultimate', name:'Ultimate', col:'var(--lo-rose)', m:'$79.99', ym:'$62.50', old:'$79.99', yb:'$749.99 billed yearly',
+  yTotal:'$749.99 / year', mTotal:'$79.99 / month', d:'For advanced creators and studios',
+  f:['<b>60,000 Fast Tokens</b> / month','Unlimited* Relaxed Image &amp; Video Generation','Enhanced Quality Generation and Upscaling','180,000 token bank capacity','Up to 20 pending generations','Up to 6 simultaneous generations','Train 50 personal AI models / month']}
+];
+var PLK={}; PLANS.forEach(function(p,i){ PLK[p.k]=p; p.i=i; });
+
+/* ================= state ================= */
+function defaults(){ return { theme:S0.theme, make:'photo', style:'cine', pace:'most', plan:'premium', cycle:'year' }; }
+var S0 = {theme:'dark'};
+var S = defaults();
+function nf(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+
+/* ================= builders ================= */
+function buildMakes(){
+  var g=document.getElementById('makeGrid'); g.innerHTML='';
+  MAKES.forEach(function(o){
+    var b=document.createElement('button'); b.className='lo-tile'; b.dataset.v=o.k;
+    b.innerHTML='<img src="'+o.img+'" alt="">'
+      +'<span class="lo-tk"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>'
+      +'<span class="l">'+o.l+'</span>';
+    b.addEventListener('click',function(){ S.make=o.k; syncScreen(); });
+    g.appendChild(b);
+  });
+}
+function buildStyles(){
+  var g=document.getElementById('styleGrid'); g.innerHTML='';
+  STYLES.forEach(function(o){
+    var b=document.createElement('button'); b.className='lo-sc'; b.dataset.v=o.k; b.textContent=o.l;
+    b.addEventListener('click',function(){ S.style=o.k; syncScreen(); });
+    g.appendChild(b);
+  });
+}
+function buildPaces(){
+  var g=document.getElementById('paceList'); g.innerHTML='';
+  PACES.forEach(function(o){
+    var b=document.createElement('button'); b.className='lo-row'; b.dataset.v=o.k;
+    b.innerHTML='<span class="lo-rd"><i></i></span><span><b>'+o.l+'</b><small>'+o.s+'</small></span>';
+    b.addEventListener('click',function(){ S.pace=o.k; syncScreen(); });
+    g.appendChild(b);
+  });
+}
+function buildCarousel(){
+  var c=document.getElementById('carou'); c.innerHTML='';
+  var pad=document.createElement('div'); pad.className='pad'; c.appendChild(pad);
+  PLANS.forEach(function(p){
+    var d=document.createElement('div'); d.className='lo-pc'+(p.best?' best':''); d.dataset.v=p.k;
+    d.innerHTML=(p.best?'<span class="lo-badge"><svg viewBox="0 0 24 24"><path d="m12 3 2.3 4.7 5.2.8-3.8 3.6.9 5.1L12 14.8l-4.6 2.4.9-5.1L4.5 8.5l5.2-.8z"/></svg>Best Offer</span>':'')
+      +'<div class="lo-pn" style="color:'+p.col+'">'+p.name+'</div>'
+      +'<div class="lo-pold js-old"></div>'
+      +'<div class="lo-pp"><b class="js-price"></b> <span>/ month</span></div>'
+      +'<div class="lo-pb js-billed"></div>'
+      +'<div class="lo-pd">'+p.d+'</div>'
+      +'<ul class="lo-pf">'+p.f.map(function(x){ return '<li><span>'+x+'</span></li>'; }).join('')+'</ul>';
+    c.appendChild(d);
+  });
+  var pad2=document.createElement('div'); pad2.className='pad'; c.appendChild(pad2);
+  var dots=document.getElementById('payDots'); dots.innerHTML='';
+  PLANS.forEach(function(){ dots.appendChild(document.createElement('i')); });
+}
+
+/* ================= everything downstream reads S ================= */
+function promptText(){
+  var m=MK[S.make], s=ST[S.style];
+  return s.p+' '+m.prompt;
+}
+function syncScreen(){
+  var m=MK[S.make], st=ST[S.style], pa=PC[S.pace];
+
+  document.querySelectorAll('#makeGrid .lo-tile').forEach(function(b){ b.classList.toggle('on', b.dataset.v===S.make); });
+  document.querySelectorAll('#styleGrid .lo-sc').forEach(function(b){ b.classList.toggle('on', b.dataset.v===S.style); });
+  document.querySelectorAll('#paceList .lo-row').forEach(function(b){ b.classList.toggle('on', b.dataset.v===S.pace); });
+
+  var pt=promptText();
+  document.getElementById('promptTxt').textContent=pt;
+  document.getElementById('promptTxt2').textContent=pt;
+  document.getElementById('stylePrev').src=m.img;
+  document.getElementById('loadImg').src=m.img;
+  document.getElementById('payoffImg').src=m.img;
+  document.getElementById('payoffName').textContent=m.bp;
+  document.getElementById('payoffTag').textContent = S.make==='video' ? 'VIDEO' : (S.make==='cards' ? 'GIF' : 'BLUEPRINT');
+
+  /* loader lines, built from the three answers */
+  document.getElementById('ls1').innerHTML='Opening the <b>'+m.bp+'</b> Blueprint';
+  document.getElementById('ls2').innerHTML='Writing your first prompt: <b>'+st.l.toLowerCase()+'</b>';
+  document.getElementById('ls3').innerHTML='Budgeting Fast Tokens for <b>'+pa.l.toLowerCase()+'</b>';
+  document.getElementById('ls4').innerHTML='Saving it to <b>your collection</b>';
+
+  document.getElementById('payoffSub').innerHTML='A <b style="color:var(--lo-ink)">'+m.bp+'</b> Blueprint, a '+st.l.toLowerCase()+' prompt and a token budget.';
+  document.getElementById('signupSub').innerHTML='One account keeps your '+m.bp+' Blueprint, your prompt and your collection — on iOS, Android, desktop and web.';
+
+  /* token maths — their own published numbers only */
+  var week=pa.d*150;
+  document.getElementById('tokFree').textContent=nf(week)+' / wk';
+  document.getElementById('tokLine').innerHTML='You said <b>'+pa.l.toLowerCase()+'</b>. Free is <b>150 Fast Tokens a day, no rollover</b> — about <b>'+nf(week)+' a week</b> for you, and the rest expire the same day.';
+
+  /* paywall */
+  var yr=S.cycle==='year';
+  document.querySelectorAll('#cycleSeg button').forEach(function(b){ b.classList.toggle('on', b.dataset.cycle===S.cycle); });
+  document.getElementById('payH').innerHTML='Unlock <b style="font-weight:700">'+m.h+'</b> on Leonardo.Ai';
+  document.querySelectorAll('#carou .lo-pc').forEach(function(d){
+    var p=PLK[d.dataset.v];
+    d.querySelector('.js-old').textContent = (yr && p.old) ? p.old : '';
+    d.querySelector('.js-price').textContent = yr ? p.ym : p.m;
+    d.querySelector('.js-billed').textContent = yr ? (p.yb||'') : (p.k==='free'?'':'billed monthly');
+  });
+  document.querySelectorAll('#payDots i').forEach(function(d,i){ d.classList.toggle('on', i===PLK[S.plan].i); });
+  var cp=PLK[S.plan];
+  if(cp.k==='free'){
+    document.getElementById('payCta').textContent='Start Generating';
+    document.getElementById('payHelper').innerHTML='Free stays free. <b>150 Fast Tokens a day</b>, no rollover.';
+  } else {
+    document.getElementById('payCta').textContent='Subscribe · '+(yr?cp.yTotal:cp.mTotal);
+    document.getElementById('payHelper').innerHTML=(yr?'<b>20% off</b> monthly. ':'')+'Cancel any time in Settings.';
+  }
+
+  /* offer */
+  document.getElementById('offSub').innerHTML='You were looking at <b style="color:var(--lo-ink)">Premium at '+(yr?'$32.08':'$39.99')+' a month</b>. Essential runs the same '+m.h+' for less.';
+  document.getElementById('offSave').innerHTML='<span><b>$13.33 a month</b> billed $159.99 yearly, against <b>$15.99</b> month to month — your own Yearly (20% off) price.</span>';
+}
+
+/* ================= router ================= */
+var ORDER=['welcome','make','style','pace','loader','payoff','signup','paywall','offer','blueprints'];
+var LABEL={welcome:'Welcome',make:'What to make',style:'Look',pace:'How often',loader:'Loader',payoff:'Your studio',
+  signup:'Sign up',paywall:'Paywall',offer:'Offer on close',blueprints:'Blueprints'};
+var scr={}, hist=[], cur='welcome', loadTimers=[];
+document.querySelectorAll('.scr').forEach(function(s){ scr[s.dataset.id]=s; });
+
+function chrome(){ var light=S.theme==='light';
+  document.getElementById('sbar').classList.toggle('light',!light);
+  document.getElementById('homebar').classList.toggle('light',!light); }
+function enter(id){ chrome(); paintChips(); paintPanel(); clearLoad();
+  if(id==='loader') runLoader();
+  if(id==='paywall'){ requestAnimationFrame(function(){ requestAnimationFrame(centreCard); }); setTimeout(centreCard,120); } }
+function go(id){
+  if(id===cur) return;
+  var from=scr[cur], to=scr[id];
+  hist.push(cur);
+  if(from){ from.classList.remove('is-active');
+    if(!to.classList.contains('sheet') && !from.classList.contains('sheet')) from.classList.add('is-past'); }
+  Object.keys(scr).forEach(function(k){ if(k!==id&&k!==cur) scr[k].classList.remove('is-active'); });
+  to.classList.remove('is-past'); to.classList.add('is-active');
+  cur=id; enter(id);
+}
+function back(){
+  if(!hist.length) return;
+  var prev=hist.pop();
+  scr[cur].classList.remove('is-active');
+  scr[prev].classList.remove('is-past'); scr[prev].classList.add('is-active');
+  cur=prev; enter(prev);
+}
+function jump(id){
+  var i=ORDER.indexOf(id);
+  Object.keys(scr).forEach(function(k){ scr[k].classList.add('nofx'); scr[k].classList.remove('is-active','is-past'); });
+  hist=ORDER.slice(0,i<0?0:i);
+  if(id==='offer') scr.paywall.classList.add('is-active');
+  scr[id].classList.add('is-active'); cur=id;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    Object.keys(scr).forEach(function(k){ scr[k].classList.remove('nofx'); }); }); });
+  syncScreen(); enter(id);
+}
+function paintChips(){
+  var c=document.getElementById('chips');
+  if(!c.children.length){
+    ORDER.forEach(function(id){
+      var b=document.createElement('button'); b.className='chip'+(id==='offer'?' offer':''); b.textContent=LABEL[id];
+      b.dataset.id=id; b.onclick=function(){ stopDemo(); jump(id); }; c.appendChild(b);
+    });
+  }
+  c.querySelectorAll('.chip').forEach(function(b){ b.classList.toggle('on', b.dataset.id===cur); });
+}
+
+function clearLoad(){ loadTimers.forEach(clearTimeout); loadTimers=[]; }
+function runLoader(){
+  var k=demo.on?0.48:1;
+  var steps=[].slice.call(document.querySelectorAll('#loadSteps .lo-ls'));
+  steps.forEach(function(s){ s.classList.remove('on'); });
+  steps.forEach(function(s,i){ loadTimers.push(setTimeout(function(){ s.classList.add('on'); },(500+i*820)*k)); });
+  loadTimers.push(setTimeout(function(){ if(cur==='loader') go('payoff'); },4700*k));
+}
+
+/* the plan carousel is a real scroll-snap control */
+var carou=document.getElementById('carou'), cTimer=null, lockCarou=false;
+function cardIndex(){
+  var cards=carou.querySelectorAll('.lo-pc'); if(!cards.length) return 0;
+  var mid=carou.scrollLeft+carou.clientWidth/2, best=0, bd=1e9;
+  cards.forEach(function(c,i){ var d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid); if(d<bd){bd=d;best=i;} });
+  return best;
+}
+function centreCard(){
+  var cards=carou.querySelectorAll('.lo-pc'), c=cards[PLK[S.plan].i]; if(!c||!carou.clientWidth) return;
+  lockCarou=true; carou.scrollLeft=c.offsetLeft+c.offsetWidth/2-carou.clientWidth/2;
+  clearTimeout(lockCarou.t); setTimeout(function(){ lockCarou=false; },220);
+}
+carou.addEventListener('scroll',function(){
+  if(lockCarou) return;
+  clearTimeout(cTimer);
+  cTimer=setTimeout(function(){
+    var k=PLANS[cardIndex()].k; if(k!==S.plan){ S.plan=k; syncScreen(); }
+  },110);
+});
+
+/* ================= wiring ================= */
+document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ if(!b.disabled) go(b.dataset.go); }); });
+document.querySelectorAll('[data-back]').forEach(function(b){ b.addEventListener('click',back); });
+document.querySelectorAll('[data-ck]').forEach(function(b){ b.addEventListener('click',function(){ b.classList.toggle('on'); }); });
+document.querySelectorAll('#cycleSeg button').forEach(function(b){ b.addEventListener('click',function(){ S.cycle=b.dataset.cycle; syncScreen(); }); });
+document.getElementById('payClose').addEventListener('click',function(){ go('offer'); });
+document.getElementById('payCta').addEventListener('click',function(){ go('blueprints'); });
+document.getElementById('offCta').addEventListener('click',function(){ go('blueprints'); });
+document.getElementById('offNo').addEventListener('click',function(){ go('blueprints'); });
+document.getElementById('offClose').addEventListener('click',function(){ go('blueprints'); });
+
+function setSeg(id,attr,val){ document.querySelectorAll('#'+id+' button').forEach(function(b){ b.classList.toggle('on', b.dataset[attr]===val); }); }
+function setTheme(th){ S.theme=th; S0.theme=th; document.getElementById('phoneIn').classList.toggle('light',th==='light'); setSeg('segTheme','theme',th); chrome(); }
+document.querySelectorAll('#segTheme button').forEach(function(b){ b.addEventListener('click',function(){ setTheme(b.dataset.theme); }); });
+
+/* ================= the 30-second walkthrough ================= */
+var demo={tok:0,on:false,t0:0,iv:null}, finger=document.getElementById('finger'), phoneIn=document.getElementById('phoneIn');
+function W(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+function cap(txt){ document.getElementById('demoTxt').textContent=txt; }
+async function tap(sel,tok){
+  if(demo.tok!==tok) throw 0;
+  var el=document.querySelector(sel); if(!el) return;
+  var r=el.getBoundingClientRect(), p=phoneIn.getBoundingClientRect(), z=p.width/phoneIn.offsetWidth||1;
+  finger.style.left=((r.left-p.left+r.width/2)/z)+'px'; finger.style.top=((r.top-p.top+r.height/2)/z)+'px';
+  finger.classList.add('show'); await W(380); if(demo.tok!==tok) throw 0;
+  finger.classList.add('press'); await W(120); finger.classList.remove('press'); el.click(); await W(160);
+  if(demo.tok!==tok) throw 0;
+}
+async function pause(ms,tok){ await W(ms); if(demo.tok!==tok) throw 0; }
+function startDemo(){
+  stopDemo(); var tok=++demo.tok; demo.on=true; demo.t0=Date.now();
+  var keep=S.theme; S=defaults(); S.theme=keep;
+  jump('welcome'); syncScreen();
+  document.getElementById('demoCap').classList.remove('hidden');
+  demo.iv=setInterval(function(){ document.getElementById('demoProg').style.width=Math.min(100,(Date.now()-demo.t0)/280)+'%'; },200);
+  (async function(){
+    try{
+      cap('A new install opens on your work — not on a sign-up form.'); await pause(1500,tok);
+      await tap('[data-id=welcome] .lo-btn',tok);
+      cap('Three questions. First: what they want to make.'); await pause(650,tok);
+      await tap('#makeGrid [data-v=cards]',tok); await pause(500,tok); await tap('#makeBtn',tok);
+      cap('The look they want. It writes the first line of the prompt.'); await pause(600,tok);
+      await tap('#styleGrid [data-v=film]',tok); await pause(650,tok); await tap('[data-id=style] .lo-btn',tok);
+      cap('How often they create — that is their Fast Token budget.'); await pause(550,tok);
+      await tap('#paceList [data-v=daily]',tok); await pause(450,tok); await tap('[data-id=pace] .lo-btn',tok);
+      cap('Their three answers, read back while it builds.'); await pause(2500,tok);
+      cap('The payoff: a Blueprint, a written prompt and their own token maths.'); await pause(1900,tok);
+      await tap('[data-id=payoff] .lo-btn',tok);
+      cap('Now the account is worth making — and it is your screen, unchanged.'); await pause(1500,tok);
+      await tap('[data-id=signup] .lo-btn',tok);
+      cap('The paywall names what they asked for, with your 4.8 above the plans.'); await pause(1700,tok);
+      await tap('#cycleSeg [data-cycle=month]',tok); await pause(800,tok); await tap('#cycleSeg [data-cycle=year]',tok); await pause(700,tok);
+      cap('They close it. Essential at $13.33 a month — your own yearly price.');
+      await tap('#payClose',tok); await pause(2300,tok);
+      cap('That is the flow. Use the chips under the phone to drop in anywhere.');
+      finger.classList.remove('show'); await pause(2400,tok); stopDemo();
+    }catch(e){}
+  })();
+}
+function stopDemo(){ if(!demo.on) return; demo.tok++; demo.on=false; clearInterval(demo.iv); finger.classList.remove('show','press');
+  document.getElementById('demoCap').classList.add('hidden'); }
+document.getElementById('demoBtn').addEventListener('click',startDemo);
+document.getElementById('demoStop').addEventListener('click',stopDemo);
+phoneIn.addEventListener('pointerdown',function(e){ if(e.isTrusted && demo.on) stopDemo(); });
+</script>
+
+<script>
+/* ---- the short panel: hypothesis + potential outcome, nothing else ---- */
+var PANEL = {
+welcome:{n:1,t:'Let people in before the account',
+ hyp:'Try opening on your own work, <b>because today screen one is Sign Up or Log In — Google, Apple or Microsoft, or an email, a five-rule password, a verification code and a username, all before a single image</b>. The account moves to after the payoff.',
+ kept:'Your wordmark and “by Canva”, your exact line “Create stunning art with the help of AI”, your black, your purple pill button. The four tiles are your own App Store artwork.',
+ out:'CR +8% · ARPU +17%'},
+make:{n:3,t:'Turn three taps into a ready-made Blueprint',
+ hyp:'Try asking what they want to make first, <b>because this answer then picks the Blueprint, writes the prompt and sets the paywall headline</b>. Tap a different tile and every screen after this one changes.',
+ kept:'Your tile radius, your purple selection ring and tick. The imagery is yours, cropped from your App Store screenshots.',
+ out:'CR +10–15%'},
+style:{n:3,t:'Turn three taps into a ready-made Blueprint',
+ hyp:'Try letting them pick a look, <b>because your own prompt field is the thing new users stare at and cannot fill</b>. The answer becomes the first words of a real prompt, shown in your prompt bar before they ever type.',
+ kept:'Your pill chips, your prompt bar with the purple send button, straight off your generate screen.',
+ out:'CR +10–15%'},
+pace:{n:3,t:'Turn three taps into a ready-made Blueprint',
+ hyp:'Try asking how often they will create, <b>because Fast Tokens are the thing people actually buy and nobody can price them without knowing their own rate</b>. The answer drives the maths on the next screen.',
+ kept:'Your card rows, your purple radio, your type scale.',
+ out:'CR +10–15%'},
+loader:{n:3,t:'Turn three taps into a ready-made Blueprint',
+ hyp:'Try reading the three answers back while it builds, <b>because a loader only pays off when something personal comes after it</b>. Each line names the Blueprint, the look and the pace they just chose.',
+ kept:'Your purple, your type, your generation shimmer on their chosen image.',
+ out:'CR +10–15%'},
+payoff:{n:3,t:'Turn three taps into a ready-made Blueprint',
+ hyp:'Try showing the Blueprint, the written prompt and their token maths before the price, <b>because every number here is their own answer against your published limits — 150 Fast Tokens a day on Free with no rollover, 8,500 a month on Essential</b>. Change the pace and the weekly number moves.',
+ kept:'Your card surfaces, your Blueprint caption pill, your prompt bar. The free-plan and Essential limits are copied word for word from your Subscriptions screen.',
+ out:'CR +10–15%'},
+signup:{n:1,t:'Let people in before the account',
+ hyp:'Try asking for the account here instead, <b>because by now they have a Blueprint, a prompt and a collection worth keeping — and the reason to sign up writes itself</b>. The username step stays, one screen later.',
+ kept:'Your sign-up screen as it ships — Google, Apple and Microsoft pills, the OR divider, both fields, and the two checkboxes with your purple square ticks.',
+ out:'CR +8% · ARPU +17%'},
+paywall:{n:4,t:'Name what they asked for in the headline',
+ hyp:'Try naming the thing they chose in your own headline shape, <b>because “Unlock the power of Leonardo.Ai” says the same sentence to a portrait photographer and to someone making a New Year card</b>. Go back to “What to make” and pick another tile — the headline follows.',
+ hyp2:'Try putting your <b>4.8 from 12K ratings and #72 in Graphics &amp; Design above the plan carousel</b>, because none of it appears anywhere in the app today — including the screen where someone is deciding on $384.99.',
+ n2:5, out2:'CR +10–15%',
+ kept:'Your carousel with all four plans, the gold Essential and lime Premium names, the lime Best Offer badge, Monthly / Yearly (20% off), Current Plan Free, Token Breakdown, the platform icons, Links and FAQs. Every price is yours. The one layout change: Subscribe moves from inside the card to a docked footer so it is always on screen as you swipe.',
+ out:'CR +15–20%'},
+offer:{n:2,t:'Catch the close with Essential',
+ hyp:'Try this single card when they close the paywall, <b>because today the close does nothing and Essential at $13.33 a month sits two swipes away in a carousel most people never reach</b>. No invented discount — $159.99 a year and your own Yearly (20% off) label.',
+ kept:'Your gold Essential name, your strikethrough-and-price block, your feature bullets, your purple button. A single-plan card instead of the carousel, so the second chance is one decision rather than four.',
+ out:'ARPU +10–15%'},
+blueprints:{ctx:true,t:'Introducing Blueprints',
+ kept:'Untouched — your header, the full-bleed hero, the three cards and Try Blueprints, exactly as it ships. In this sequence it is where the flow hands over to the app, after the price rather than before it.'}
+};
+
+function outBlock(lab,val){
+  return '<div class="pn-out"><div class="lab">'+lab+'</div><div class="v">'+val+'</div></div>';
+}
+function paintPanel(){
+  var d=PANEL[cur]; if(!d) return;
+  var h='';
+  if(d.ctx){
+    h += '<div class="pn-n ctx">Context · no change proposed</div><h3 class="pn-t">'+d.t+'</h3>'
+       + '<div class="pn-kept">'+d.kept+'</div>';
+  } else {
+    h += '<div class="pn-n">Idea '+d.n+' of 5</div><h3 class="pn-t">'+d.t+'</h3>'
+       + '<p class="pn-hyp">'+d.hyp+'</p>'
+       + outBlock('Potential outcome · based on Adapty data', d.out);
+    if(d.hyp2){
+      h += '<div class="pn-sep"></div>'
+         + '<div class="pn-n">Idea '+d.n2+' of 5</div>'
+         + '<p class="pn-hyp" style="margin-top:12px">'+d.hyp2+'</p>'
+         + outBlock('Potential outcome · based on Adapty data', d.out2);
+    }
+    h += '<div class="pn-kept"><b>Your design, unchanged.</b> '+d.kept+'</div>';
+  }
+  h += '<div class="pn-foot">Ranges are Adapty’s expected effect from tests across 30,000+ subscription apps — not measured lift for Leonardo.Ai. '
+     + 'Prices, plan names, feature lines and ratings come from your own App Store listing and Subscriptions screen.</div>';
+  document.getElementById('panel').innerHTML = h;
+}
+
+/* ---- views, jumps from the overview ---- */
+function showView(v){
+  if(v!=='proto') stopDemo();
+  document.querySelectorAll('.view').forEach(function(x){ x.classList.remove('on'); });
+  document.getElementById('view-'+v).classList.add('on');
+  document.querySelectorAll('.nav-links button[data-view]').forEach(function(b){ b.classList.toggle('on', b.dataset.view===v); });
+  window.scrollTo(0,0);
+  if(v==='proto' && cur==='paywall') requestAnimationFrame(centreCard);
+}
+document.querySelectorAll('[data-view]').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.view); }); });
+document.querySelectorAll('.idea[data-jump]').forEach(function(b){
+  b.addEventListener('click',function(){ showView('proto'); jump(b.dataset.jump); });
+});
+document.querySelectorAll('[data-demo]').forEach(function(b){ b.addEventListener('click',function(){ showView('proto'); startDemo(); }); });
+
+buildMakes(); buildStyles(); buildPaces(); buildCarousel();
+scr.welcome.classList.add('is-active');
+syncScreen(); chrome(); paintChips(); paintPanel();
+if(/[?&]open=proto/.test(location.search)) showView('proto');
+</script>
+</body>
+</html>
